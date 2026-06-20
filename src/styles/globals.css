@@ -1,0 +1,133 @@
+/* ================================================
+   STYLES GLOBAUX - RoFi Website
+   ================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === IMPORT DES POLICES GOOGLE === */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+/* === VARIABLES CSS GLOBALES === */
+:root {
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-inter:    'Inter', system-ui, sans-serif;
+  --rouge:         #A01515;
+  --rouge-f:       #7A0E0E;
+  --creme:         #FAF7F2;
+  --creme-f:       #F0EBE3;
+  --noir:          #0A0A0A;
+  --gris-f:        #2C2C2C;
+  --gris-m:        #6B6B6B;
+  --gris-c:        #D4CFC8;
+  --or:            #C9A84C;
+}
+
+/* === BASE === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--creme);
+  color: var(--gris-f);
+  font-family: var(--font-inter);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === COMPOSANTS RÉUTILISABLES === */
+@layer components {
+
+  /* Bouton principal rouge */
+  .btn-rouge {
+    @apply bg-rofi-rouge text-white px-6 py-3 rounded-full font-medium
+           hover:bg-rofi-rouge-f active:scale-95
+           transition-all duration-200 inline-flex items-center gap-2
+           focus:outline-none focus:ring-2 focus:ring-rofi-rouge focus:ring-offset-2;
+  }
+
+  /* Bouton contour rouge */
+  .btn-outline {
+    @apply border-2 border-rofi-rouge text-rofi-rouge px-6 py-3 rounded-full font-medium
+           hover:bg-rofi-rouge hover:text-white active:scale-95
+           transition-all duration-200 inline-flex items-center gap-2
+           focus:outline-none focus:ring-2 focus:ring-rofi-rouge focus:ring-offset-2;
+  }
+
+  /* Carte produit */
+  .carte-produit {
+    @apply bg-white rounded-2xl overflow-hidden shadow-sm border border-rofi-gris-c
+           hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer;
+  }
+
+  /* Titre de section (police Playfair) */
+  .titre-section {
+    @apply font-display text-3xl md:text-4xl font-bold text-rofi-gris-f leading-tight;
+  }
+
+  /* Badge catégorie */
+  .badge-categorie {
+    @apply bg-rofi-creme-f text-rofi-rouge text-xs font-medium
+           px-3 py-1 rounded-full border border-rofi-rouge/20;
+  }
+
+  /* Input de formulaire */
+  .input-champ {
+    @apply w-full border border-rofi-gris-c rounded-xl px-4 py-3
+           bg-white text-rofi-gris-f placeholder-rofi-gris-m
+           focus:outline-none focus:ring-2 focus:ring-rofi-rouge focus:border-transparent
+           transition-all duration-200;
+  }
+
+  /* Conteneur principal centré */
+  .container-rofi {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* === TYPOGRAPHIE === */
+.font-display { font-family: var(--font-playfair); }
+
+/* === SCROLLBAR PERSONNALISÉE === */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--creme-f); }
+::-webkit-scrollbar-thumb { background: var(--gris-c); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--rouge); }
+
+/* === ANIMATIONS === */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+/* Délais d'animation pour les effets en cascade */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+
+/* === ACCESSIBILITÉ === */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus visible pour la navigation clavier */
+:focus-visible {
+  outline: 2px solid var(--rouge);
+  outline-offset: 2px;
+}
